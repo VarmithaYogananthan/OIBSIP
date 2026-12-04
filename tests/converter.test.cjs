@@ -35,3 +35,10 @@ test('formats zero, decimals, and extreme magnitudes clearly', () => {
   assert.equal(formatTemperature(1e-8), '1.000000e-8');
   assert.equal(formatTemperature(1e10), '1.000000e+10');
 });
+
+test('freezing point converts to exact zero without display artifacts', () => {
+  assert.equal(convertTemperature(32, 'F').C, 0);
+  assert.equal(formatTemperature(convertTemperature(32, 'F').C), '0');
+  assert.equal(convertTemperature(0, 'C').F, 32);
+  assert.equal(convertTemperature(0, 'K').F, -459.67);
+});
