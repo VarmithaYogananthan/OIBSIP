@@ -364,6 +364,21 @@ with sync_playwright() as pw:
     assert enrolled['Enrollments'] == '1' and enrolled['Average progress percent'] == '75'
     checked('Admin CSV parsed: exact quoted course name, 7 rows, enrollment count and 75% progress')
 
+    admin.evaluate("""() => {
+      const db=window.EduStore;
+      db.upsertCourse({name:'=1+1',category:'Design',level:'Beginner',duration:'1 week',description:'CSV safety test course',lessons:'Test lesson'});
+    }""")
+    with admin.expect_download() as safe_download:
+        admin.locator('#download-report').click()
+    safe_rows = list(csv.DictReader(io.StringIO(Path(safe_download.value.path()).read_text())))
+    assert any(row['Course name'] == "'=1+1" for row in safe_rows)
+    admin.evaluate("""() => {
+      const db=window.EduStore;
+      db.removeCourse(db.load().courses.find(c=>c.name==='=1+1').id);
+    }""")
+    checked('CSV export neutralizes formula-like course names')
+
+
     nav(admin,'learners')
     person = admin.locator('#learner-table tr').filter(has_text='audit@example.com')
     choose_dialog(admin, False, lambda: person.get_by_role('button',name='Remove').click())
