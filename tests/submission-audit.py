@@ -284,6 +284,22 @@ with sync_playwright() as pw:
         assert learner.locator('#catalog-courses .course-card').count() >= 1
     checked('Keyboard Space/Tab focus retained, all checklists, 100%/75% completion, lesson back, search empty state and all categories')
 
+    # Reordering the lessons must preserve completion by lesson identity.
+    learner.evaluate("""() => {
+      const db=window.EduStore, course=db.load().courses.find(c=>c.id==='web');
+      const original=[...course.lessons];
+      db.upsertCourse({...course, lessons:[original[1],original[0],...original.slice(2)].join('\\n')});
+      const updated=db.load().enrollments.find(e=>e.courseId==='web');
+      if (!updated.completed.includes(0) || updated.completed.includes(1) || updated.completed.length!==3)
+        throw new Error('Lesson progress did not follow the reordered lessons');
+      db.upsertCourse({...course, lessons:original.join('\\n')});
+      const restored=db.load().enrollments.find(e=>e.courseId==='web');
+      if (restored.completed.includes(0) || !restored.completed.includes(1) || restored.completed.length!==3)
+        throw new Error('Lesson progress did not restore after reordering back');
+    }""")
+    checked('Course lesson reorder preserves learner completion identity')
+
+
     nav(admin,'courses')
     admin.locator('#save-course').click()
     assert admin.locator('#course-name').evaluate('(e)=>!e.validity.valid')
