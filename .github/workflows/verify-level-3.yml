@@ -33,7 +33,7 @@ jobs:
       - run: node --check server.js
       - name: Start isolated MongoDB replica set
         run: |
-          docker run -d --name pizzacraft-mongo -p 127.0.0.1:27017:27017 mongo:7.0.27 --replSet rs0 --bind_ip_all
+          docker run -d --name pizzacraft-mongo -p 127.0.0.1:27017:27017 mongo:7.0.48-jammy --replSet rs0 --bind_ip_all
           for i in {1..30}; do
             if docker exec pizzacraft-mongo mongosh --quiet --eval 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)'; then
               break
