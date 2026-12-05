@@ -1,7 +1,7 @@
 name: Verify Level 2
 on:
   push:
-    branches: [feat/level-2-web-development]
+    branches: [feat/level-2-web-development, feat/oibsip-professional-showcase]
   pull_request:
     branches: [main]
   workflow_dispatch:
