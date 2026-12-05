@@ -1,6 +1,14 @@
 # OIBSIP — Web Development & Designing
 
-Three original Level 1 internship projects for **Oasis Infobyte**, by Varmitha Yogananthan.
+Eight **Oasis Infobyte** internship projects by Varmitha Yogananthan. The professional showcase branch brings all three levels together without changing `main`. The [showcase entry](index.html) groups the projects by level and distinguishes static demos from server-backed apps.
+
+| Level | Projects | Start here |
+| --- | --- | --- |
+| 1 | EduSpark, Varmitha Portfolio, TempConvert | Static hub or the links below |
+| 2 | Calculator, A. P. J. Abdul Kalam tribute, To-Do Planner, Login Authentication | [Level 2 setup notes](LEVEL2_README.md) |
+| 3 | PizzaCraft pizza builder and admin dashboard | [PizzaCraft setup and verification](WebDev-L3-PizzaDelivery/README.md) |
+
+## Level 1 project links
 
 | Task | Working entry | Technology | Documentation |
 | --- | --- | --- | --- |
@@ -21,11 +29,11 @@ Both [PR #1](https://github.com/VarmithaYogananthan/OIBSIP/pull/1) and final ver
 ```sh
 git clone https://github.com/VarmithaYogananthan/OIBSIP.git
 cd OIBSIP
-git checkout main
+git checkout feat/oibsip-professional-showcase
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/` for the hub. The three task folders are direct entries beneath it. The static pages have no install step or build system. Use HTTP for the browser-local demos so they share a consistent origin.
+Open `http://localhost:8000/` for the hub. The six static demos have no install step or build system. Use HTTP for browser-local storage on a consistent origin. The Flask login app and PizzaCraft need their own servers; the hub links to setup guides for those two projects.
 
 ## Extra EduSpark experiences
 
@@ -44,7 +52,7 @@ The [one-page public resume](WebDev-L1-Portfolio/assets/Varmitha_Resume_Public.p
 
 ## Verification and screenshots
 
-[TESTING.md](TESTING.md) records actual results, limitations, commands and the audit against the `/OIBSIP/` hosting prefix. The task folders each contain real Chromium `screenshots/desktop.png` and `screenshots/mobile.png` captures. The optional browser suites require Python Playwright and Chromium as test tooling; the sites themselves have no runtime packages.
+[TESTING.md](TESTING.md) records actual results, limitations, commands and the audit against the `/OIBSIP/` hosting prefix. The Level 1 folders contain captures from the earlier release. The GitHub Actions showcase runs generate updated Level 1 and Level 2 screenshots as artifacts. The optional browser suites require Python Playwright and Chromium as test tooling; the sites themselves have no runtime packages.
 
 ```sh
 node --test tests/converter.test.cjs

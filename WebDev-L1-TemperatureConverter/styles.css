@@ -270,3 +270,64 @@ button:disabled{opacity:.48!important;cursor:not-allowed!important;transform:non
 .light-theme .kelvin-card .scale-icon { color:#1b6583; background:#e1f6fc; border-color:#9ecfdf; }
 .light-theme .warm-icon { color:#995322; }
 .light-theme .violet-icon { color:#6842a5; }
+
+/* Showcase: compact instrument controls, high-contrast readouts, and touch-sized actions. */
+:root { --instrument-surface: #101b33; --instrument-border: #758fbc67; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { width: min(1140px, calc(100% - 56px)); }
+.navigation { min-height: 70px; }
+.intro { padding-block: clamp(26px, 5vw, 53px) clamp(18px, 3vw, 33px); }
+.intro > .eyebrow { margin-bottom: 11px; }
+.intro h1 { font-size: clamp(2.35rem, 5.5vw, 4.4rem); line-height: 1.08; letter-spacing: -.065em; text-wrap: balance; margin-bottom: 12px; }
+.intro > p:not(.eyebrow) { font-size: 1rem; max-width: 55ch; margin-inline: auto; }
+.scale-strip { margin-top: 12px; font-size: .78rem; font-weight: 700; }
+.converter {
+  background: var(--instrument-surface);
+  border-color: var(--instrument-border);
+  box-shadow: 0 24px 70px #070e235e;
+}
+.converter:focus { outline: 2px solid var(--cyan); outline-offset: 4px; }
+.input-panel, .result-panel { padding: clamp(18px, 3.2vw, 37px); }
+.panel-heading { margin-bottom: 13px; }
+.panel-heading > .eyebrow { font-size: .73rem; letter-spacing: .105em; }
+.input-panel h2 { font-weight: 700; margin-bottom: 18px; letter-spacing: -.035em; }
+label { font-size: .87rem; }
+label, .sample-fieldset legend { font-weight: 650; }
+.hint, .precision-control p, #result-note, .climate-indicator p { font-size: .79rem; line-height: 1.5; }
+select, .tool-button, .reset-button, .copy-scale, .theme-toggle, .sample-row button, .history-controls button { min-height: 42px; }
+.convert-button { min-height: 47px; font-size: .88rem; }
+.sample-row button { font-size: .75rem; border-radius: 8px; }
+.result-panel { background: linear-gradient(150deg, #172647, #1b2140); }
+#result-caption { font-size: .92rem; font-weight: 650; }
+.result-card { background: #111d36; border: 1px solid var(--instrument-border); border-left: 3px solid #efa984a0; }
+.fahrenheit-card { border-left-color: #e7a1d9a0; }
+.kelvin-card { border-left-color: #91d9e8a0; }
+.result-card.focused-result { border-color: #a8e7fa; box-shadow: inset 0 0 0 1px #a8e7fa45; }
+.result-heading h3 { font-size: .95rem; }
+.result-value { font-size: clamp(1.9rem, 3.25vw, 2.75rem); font-weight: 550; }
+.copy-scale { min-height: 36px; margin-top: 9px; }
+.history-heading p:not(.eyebrow), .history-empty, .reference-note { font-size: .88rem; }
+.reference-grid p { font-size: .78rem; }
+.source-link { min-height: 42px; }
+.light-theme .converter { background: #fff; }
+.light-theme .result-panel { background: #eef3fc; }
+.light-theme .result-card { border-left-color: #a04c26; }
+.light-theme .fahrenheit-card { border-left-color: #9b427c; }
+.light-theme .kelvin-card { border-left-color: #26768d; }
+.light-theme .result-card.focused-result { border-color: #256ca5; box-shadow: inset 0 0 0 1px #256ca540; }
+.light-theme .number-field input::placeholder { color: #627791; }
+.light-theme .number-field:focus-within { border-color: #1a6095; box-shadow: 0 0 0 3px #1a609540; }
+.light-theme .number-field:has([aria-invalid="true"]) { border-color: #b12444; }
+@media (max-width: 650px) {
+  .wrap { width: calc(100% - 32px); }
+  .navigation { gap: 6px 10px; }
+  .brand { flex: 1 1 135px; }
+  .theme-toggle, .source-link { font-size: .74rem; }
+  .result-panel { border-left: 0; }
+  .sample-row button { flex: 0 1 auto; }
+  .copy-scale { min-height: 42px; }
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.advanced-fieldset { border: 0; border-top: 1px solid var(--instrument-border); padding: 14px 0 0; margin: 24px 0 0; min-width: 0; }
+.advanced-fieldset legend { padding: 0 10px 0 0; color: var(--muted); font-size: .74rem; letter-spacing: .09em; font-weight: 650; }
+.advanced-fieldset .advanced-controls:first-of-type { margin-top: 0; }

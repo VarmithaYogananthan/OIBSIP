@@ -1,3 +1,30 @@
-# Level 2 projects
+# Level 2 · Interactive apps
 
-Open the calculator, tribute and to-do index.html files in a browser. Authentication requires Python: install requirements.txt, set SECRET_KEY to a strong random secret, then run python app.py. Open http://127.0.0.1:5000. Set HTTPS=1 behind HTTPS. This is an educational prototype, not production-ready: rate limiting, email verification and deployment hardening remain necessary. GitHub Pages cannot run Flask. Browser screenshots and automated verification are pending.
+The [calculator](WebDev-L2-Calculator/), [A. P. J. Abdul Kalam tribute](WebDev-L2-TributePage/)
+and [To-Do Planner](WebDev-L2-TodoApp/) are static apps. Run `python3 -m http.server 8000`
+from the repository root and open the hub at `http://localhost:8000/`.
+
+## Login Authentication
+
+The Flask and SQLite demo requires a separate local server. It does not run on
+GitHub Pages or the static server above.
+
+```sh
+cd WebDev-L2-LoginAuthentication
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+python app.py
+```
+
+Open `http://127.0.0.1:5000`, register a test account, and sign in to see the
+private dashboard. Use a throwaway test password. For HTTPS hosting, use an
+appropriate server and set `HTTPS=1`. This is a coursework demo, not a
+production authentication service.
+
+## Verification
+
+The [Level 2 workflow](.github/workflows/verify-level2.yml) checks the four projects
+at 320, 390, and 1440 pixels, exercises calculator and planner behavior and the
+Flask sign-in flow, and uploads its screenshots.

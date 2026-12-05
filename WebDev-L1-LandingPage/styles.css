@@ -530,3 +530,81 @@ body{background:#fff;color:var(--navy);font-family:Inter,"Segoe UI",Arial,sans-s
 .course-body h3 a{color:inherit;text-decoration:none}
 .course-body h3 a:hover{color:#6840d0;text-decoration:underline;text-underline-offset:4px}
 .course-link{cursor:pointer}
+
+/* Showcase: strong introductory contrast, legible controls, and a quieter page rhythm. */
+:root {
+  --navy: #151e43;
+  --blue: #344ed7;
+  --muted: #4d5c76;
+}
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1, h2 { text-wrap: balance; }
+#main-content:focus { outline: none; }
+.site-header { background: #ffffffed; backdrop-filter: blur(14px); }
+.nav-links a { font-size: .87rem; font-weight: 650; }
+.section { padding-block: clamp(58px, 7vw, 104px); }
+.section-heading > p { font-size: .96rem; }
+.eyebrow, .pill { font-size: .72rem; }
+.button { font-size: .92rem; min-height: 46px; }
+.button-small { font-size: .8rem; }
+.hero {
+  color: #f7f8ff;
+  background:
+    radial-gradient(ellipse at 83% 26%, #47379d 0%, transparent 49%),
+    linear-gradient(145deg, #101630, #1f2255 75%, #2a265d);
+  padding-top: clamp(24px, 5vw, 84px);
+}
+.hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 74px); }
+.hero-copy { padding-block: clamp(20px, 4vw, 50px); }
+.hero h1 { font-size: clamp(2.65rem, 5.65vw, 5.35rem); line-height: 1.025; letter-spacing: -.065em; margin-block: 0 22px; }
+.hero h1 > span:not(.title-dot) { color: #c5c6ff; }
+.hero .title-dot { color: #e4b9ff; }
+.hero .pill { color: #e3ddff; background: #ffffff10; border-color: #c9c0ff45; letter-spacing: .11em; margin-bottom: 20px; }
+.hero .pill-dot { background: #c9b7ff; }
+.hero-description { font-size: clamp(1rem, 1.5vw, 1.13rem); color: #dce3f9; line-height: 1.65; max-width: 39ch; }
+.hero .hero-actions .button:not(.button-secondary) { background: #e0e3ff; color: #232b62; }
+.hero .hero-actions .button:not(.button-secondary):hover { background: white; }
+.hero .button-secondary { background: transparent; color: #f1efff; border-color: #d0cbff62; }
+.hero .button-secondary:hover { background: #ffffff1a; }
+.hero-planner-link, .hero-planner-link a:hover { color: #ddd7ff; }
+.hero-planner-link a { border-bottom-color: #a9a4ef; }
+.hero-app-button.learner, .hero-app-button.admin { background: #ffffff11; border-color: #d0cbff55; color: #f4f2ff; box-shadow: none; }
+.hero-app-button:hover { background: #ffffff25; }
+.hero-demo-caption, .hero-notes, .hero-baseline .eyebrow, .hero-baseline > span:last-child { color: #ced5ef; font-size: .76rem; }
+.hero-notes .icon { color: #c5c6ff; }
+.hero :focus-visible { outline-color: #d9ccff; }
+.hero-baseline { border-color: #c6c2ff36; margin-top: clamp(20px, 4vw, 52px); }
+.hero-baseline .eyebrow { letter-spacing: .11em; }
+.learning-scene { color: #151e43; }
+.scene-orbit { border-color: #b8b7fb38; }
+.dashboard { border-radius: 21px; transform: none; box-shadow: 0 20px 60px #05092172; }
+.dashboard-brand, .lesson-meta h3 { font-size: .88rem; }
+.dashboard-welcome .eyebrow, .lesson-tag, .demo-label { font-size: .63rem; }
+.lesson-meta p, .lesson-step, .progress-heading, .next-lesson div > span { font-size: .71rem; }
+.next-lesson strong { font-size: .77rem; }
+.floating-card { box-shadow: 0 10px 28px #0b133553; }
+.floating-skill { right: -8px; }
+.floating-note { left: -6px; }
+.portal-card p, .portal-card li, .course-body p, .faq-list p { font-size: .93rem; }
+.portal-note, .section-note { font-size: .83rem; }
+.portal-cta { min-height: 44px; }
+.course-filters label, .study-pace-controls label { min-height: 42px; align-content: center; }
+.course-art, .course-cover-link { border-radius: 0; }
+.course-card, .feature-card { box-shadow: 0 10px 34px #1f285e0c; }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; max-width: 665px; }
+  .hero-copy { padding-bottom: 0; }
+  .learning-scene { padding-inline: 0; margin-inline: auto; width: min(100%, 545px); }
+  .nav-links a { display: flex; align-items: center; min-height: 40px; }
+}
+@media (max-width: 600px) {
+  .hero .hero-actions { gap: 10px; }
+  .hero .hero-actions .button { padding-inline: 13px; }
+  .hero .hero-actions .arrow { width: 15px; }
+  .hero-app-button { min-height: 44px; }
+  .hero-baseline { flex-wrap: wrap; gap: 6px 16px; padding-block: 18px; }
+  .dashboard-body { padding: 16px; }
+  .dashboard-top { padding-inline: 16px; }
+  .floating-skill, .floating-note { display: none; }
+  .learning-scene { padding-bottom: 0; }
+}
