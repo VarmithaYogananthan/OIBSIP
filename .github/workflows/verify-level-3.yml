@@ -1,0 +1,33 @@
+name: Verify Level 3
+
+on:
+  push:
+    branches:
+      - feat/level-3-web-development
+    paths:
+      - 'WebDev-L3-PizzaDelivery/**'
+      - '.github/workflows/verify-level-3.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: WebDev-L3-PizzaDelivery
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: WebDev-L3-PizzaDelivery/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: node --check server.js
