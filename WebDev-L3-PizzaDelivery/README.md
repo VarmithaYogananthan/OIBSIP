@@ -19,6 +19,12 @@ password reset, a pizza builder, Razorpay **test mode**, and an admin inventory 
 5. Alternatively, run `npm run build` and `npm run server`; Express serves the
    built site and API together. Set `APP_URL=http://127.0.0.1:3001` for this setup.
 
+ feat/level-3-web-development
+Use the Customer registration button, open the verification message in your
+local mail catcher, then sign in and build a pizza. Select Admin to sign in
+with the configured account. Low-stock email checks run every five minutes by
+default and alert once per low-stock state.
+
 Select **Customer** and **Create an account**, then open the verification
 message in your mail catcher and verify the email. Sign in to choose a house
 favourite, customise the crust, sauce, cheese and toppings, and review the
@@ -29,6 +35,7 @@ Select **Kitchen admin** on the sign-in card to manage the inventory and order
 queue. The dashboard shows ingredient counts, highlights low stock, and lets
 staff advance confirmed orders one stage at a time. Low-stock email checks run
 every five minutes by default and alert once per low-stock state.
+main
 
 ## Verification
 
@@ -39,6 +46,18 @@ every five minutes by default and alert once per low-stock state.
   the URL with `MONGO_SMOKE_URI` when needed. The check creates and removes a
   separate temporary database and uses an in-process SMTP catcher. It exercises
   registration, verification, password reset, admin stock updates, and stock alerts.
+ feat/level-3-web-development
+  The GitHub workflow starts its own MongoDB instance for this check.
+
+Real test-mode payment is separate: configure a Razorpay test key ID and its
+test secret and use Razorpay's sandbox checkout. The automated suite verifies
+the message shown when credentials are missing; it does not make a real
+gateway request. No live-mode payments are supported.
+
+The app is a coursework demo, not a production storefront. Inventory is decremented
+on payment confirmation; reservation, payment reconciliation, and automatic refund
+handling are not implemented.
+
   A second run replaces Razorpay with a local test fixture to check out-of-stock
   handling, payment confirmation, exactly-once inventory deduction, and
   customer-visible status changes. No test makes a request to the real gateway.
@@ -53,3 +72,4 @@ stock before starting payment; it does not reserve stock. Confirmation
 rechecks and decrements stock in a database transaction. Payment
 reconciliation and automatic refunds are not implemented if stock runs out
 between those checks.
+ main
