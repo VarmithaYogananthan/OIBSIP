@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101725">
+  <title>Nova Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="calculator.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="eyebrow"><span class="mark" aria-hidden="true">✦</span> Nova / Level 02</span>
+      <h1>Nova Calculator</h1>
+      <p>Evaluate expressions, use parentheses, and revisit your results.</p>
+    </header>
+    <div class="layout">
+      <section class="calculator" aria-label="Calculator">
+        <div class="screen">
+          <label for="expr">Expression</label>
+          <input id="expr" readonly placeholder="0" aria-describedby="keyboard">
+          <output id="result" aria-live="polite">0</output>
+        </div>
+        <div class="keys" id="keys"></div>
+        <p class="keyboard" id="keyboard">Keyboard: type an expression, then press <kbd>Enter</kbd>.</p>
+      </section>
+      <section class="history" aria-labelledby="history-title">
+        <div class="history-heading"><h2 id="history-title">History</h2><button id="clear" type="button" disabled>Clear history</button></div>
+        <p id="empty-history">No calculations yet. Your results will appear here.</p>
+        <ol id="history"></ol>
+      </section>
+    </div>
+    <footer>Oasis Infobyte · Web Development &amp; Designing</footer>
+  </main>
+</body>
+</html>

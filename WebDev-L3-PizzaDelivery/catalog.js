@@ -1,0 +1,3 @@
+export const catalog={base:['Classic','Thin crust','Pan','Whole wheat','Gluten free'],sauce:['Tomato','BBQ','Pesto','Garlic','Spicy'],cheese:['Mozzarella','Cheddar','Vegan'],vegetable:['Onion','Pepper','Mushroom','Olive','Corn']};
+export const statuses=['Order Received','In Kitchen','Sent to Delivery'];
+export function quote(p){if(!p||!catalog.base.includes(p.base)||!catalog.sauce.includes(p.sauce)||!catalog.cheese.includes(p.cheese)||!Array.isArray(p.vegetable)||p.vegetable.some(v=>!catalog.vegetable.includes(v))||new Set(p.vegetable).size!==p.vegetable.length)throw Error('Invalid pizza');return {items:[p.base,p.sauce,p.cheese,...p.vegetable],amount:35000+2500*p.vegetable.length};}

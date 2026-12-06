@@ -91,6 +91,28 @@ with sync_playwright() as pw:
     assert page.locator('#export-history').is_disabled()
     passed('Empty-state copy/export/history controls disabled')
 
+    # Real-time validation also works in default manual mode, without rendering or saving results.
+    assert not page.locator('#live-mode').is_checked()
+    temperature = page.locator('#temperature')
+    temperature.fill('abc')
+    expect(page.locator('#error')).to_contain_text('Enter a valid number')
+    expect(temperature).to_have_attribute('aria-invalid', 'true')
+    expect(temperature).to_be_focused()
+    temperature.fill('-300')
+    expect(page.locator('#error')).to_contain_text('below absolute zero')
+    page.select_option('#unit', 'F')
+    expect(page.locator('#error')).to_be_empty()
+    assert temperature.get_attribute('aria-invalid') is None
+    expect(page.locator('#result-F')).to_have_text('—')
+    assert page.locator('#history-list li').count() == 0
+    temperature.fill('invalid')
+    expect(temperature).to_have_attribute('aria-invalid', 'true')
+    temperature.fill('')
+    expect(page.locator('#error')).to_be_empty()
+    assert temperature.get_attribute('aria-invalid') is None
+    page.select_option('#unit', 'C')
+    passed('Manual mode validates numbers and absolute zero while typing without converting or saving')
+
     # Check live/manual flows and actual climate categories, without silently recording previews.
     set_live(page, True)
     for value, category in [('-10', 'Freezing'), ('5', 'Cold'), ('25', 'Mild'), ('35', 'Warm'), ('100', 'Hot')]:

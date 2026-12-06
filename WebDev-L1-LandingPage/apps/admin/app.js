@@ -149,7 +149,12 @@
     }
   });
   function makeCSV(rows){
-    return rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")).join("\r\n")+"\r\n";
+    return rows.map(row=>row.map(value=>{
+      let cell=String(value);
+      // Prevent user-entered course names from becoming spreadsheet formulas.
+      if(typeof value==="string" && /^[\s\uFEFF]*[=+\-@]/.test(cell)) cell="'"+cell;
+      return '"'+cell.replace(/"/g,'""')+'"';
+    }).join(",")).join("\r\n")+"\r\n";
   }
   $("#download-report").addEventListener("click",()=>{
     const state=db.load();

@@ -16,7 +16,7 @@ HTML5 + CSS3 + Vanilla JavaScript. Browser-native Grid, Flexbox, fluid sizing, m
 - Frosted-glass input panel, clear Celsius/Fahrenheit/Kelvin selector, glowing Convert action, Reset, and three labelled result cards.
 - Full-number parsing, finite-input validation, absolute-zero limits, clear errors, and rejection of conversion overflow.
 - Enter submits; Reset clears input/errors/results and restores Celsius; editing input or changing scale clears stale results.
-- Optional live preview (off by default to avoid changing the original submit/reset workflow); invalid input and below-absolute-zero validation apply to live mode too.
+- Invalid numbers and temperatures below absolute zero are flagged as you type or change units. Live preview is optional and off by default; use Convert to display and save a conversion.
 - A focused result selector with Swap Units, Celsius/Fahrenheit/Kelvin result highlighting, three per-unit copy actions and Copy All.
 - Display precision choice (2, 4 or 6 maximum fractional digits) with full-precision calculation preserved.
 - Local last-12 conversion history, clickable Use Again actions, clear history and CSV export. Browser storage may be unavailable under restricted/file origins; in that case the history remains session-only.
@@ -40,7 +40,7 @@ script.js
 
 ## Run locally
 
-Clone the existing repository and check out the review branch:
+Clone the repository and use the `main` branch:
 
 ```sh
 git clone https://github.com/VarmithaYogananthan/OIBSIP.git
@@ -76,7 +76,11 @@ Chromium checks used a static local server. The managed environment blocks `file
 
 ## Submission
 
+ fix/level1-final-verification
 The original [PR #1](https://github.com/VarmithaYogananthan/OIBSIP/pull/1) is merged into `main`. Final audit fixes are reviewed separately on `fix/level1-final-verification`; do not reopen PR #1 or merge follow-up changes automatically. Review the current screenshots and TESTING.md before internship submission.
+
+Both [PR #1](https://github.com/VarmithaYogananthan/OIBSIP/pull/1) and final-verification [PR #2](https://github.com/VarmithaYogananthan/OIBSIP/pull/2) are merged into `main`. Review the current screenshots, personal details and TESTING.md before internship submission.
+ main
 
 ## Formulas and accepted input
 

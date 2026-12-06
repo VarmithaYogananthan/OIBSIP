@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2effa">
+  <title>Access portal</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <div class="layout">
+      <header>
+        <p class="eyebrow"><span class="mark" aria-hidden="true">◆</span> Access / Level 02</p>
+        <h1>Access portal</h1>
+        <p>Sign in or create an account to open your private dashboard.</p>
+        <div class="decoration" aria-hidden="true"><i></i><i></i><i></i></div>
+      </header>
+      <section class="panel" aria-labelledby="panel-title">
+        {% if mode == 'dashboard' %}
+          <p class="badge">● Signed in</p>
+          <h2 id="panel-title">Private dashboard</h2>
+          <dl><dt>Account email</dt><dd>{{ user }}</dd></dl>
+          <form method="post" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <button name="action" value="logout" class="secondary">Sign out</button>
+          </form>
+        {% else %}
+          {% set registering = mode == 'register' %}
+          <h2 id="panel-title">{{ 'Create an account' if registering else 'Welcome' }}</h2>
+          <p class="intro">{{ 'Choose an email and password to register.' if registering else 'Use your email and password to continue.' }}</p>
+          {% if msg %}<p class="notice {{ 'success' if success else 'error' }}" role="{{ 'status' if success else 'alert' }}">{{ msg }}</p>{% endif %}
+          <form method="post" action="{{ url_for('register' if registering else 'login') }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" autocomplete="username" placeholder="you@example.com" required maxlength="254">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" autocomplete="{{ 'new-password' if registering else 'current-password' }}" required maxlength="128"{% if registering %} minlength="8" aria-describedby="password-hint"{% endif %}>
+            {% if registering %}<p class="hint" id="password-hint">Use 8–128 characters, including at least one number.</p>{% endif %}
+            <div class="actions"><button type="submit" class="primary">{{ 'Register' if registering else 'Sign in' }}</button><a class="secondary form-link" href="{{ url_for('login' if registering else 'register') }}">{{ 'Back to sign in' if registering else 'Create an account' }}</a></div>
+          </form>
+        {% endif %}
+      </section>
+    </div>
+    <footer>Oasis Infobyte · Web Development &amp; Designing</footer>
+  </main>
+</body>
+</html>

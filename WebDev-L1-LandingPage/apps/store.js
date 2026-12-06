@@ -104,7 +104,22 @@
     if(data.name.length<3 || data.description.length<10 || !data.duration || data.lessons.length===0) throw Error("Enter course name, duration, description (at least 10 characters) and lessons.");
     if(!["Web Development","Design","Programming","Data"].includes(data.category)) throw Error("Select a valid category.");
     const existing=state.courses.find(c=>c.id===data.id);
-    if(existing) { data.icon=existing.icon; data.color=existing.color; Object.assign(existing,data); }
+    if(existing) {
+      data.icon=existing.icon; data.color=existing.color;
+      // Map unchanged lessons by title and occurrence, not their previous positions.
+      const available = new Map();
+      data.lessons.forEach((title,index) => {
+        if(!available.has(title)) available.set(title,[]);
+        available.get(title).push(index);
+      });
+      const remap = existing.lessons.map(title => available.get(title)?.shift());
+      state.enrollments.filter(e=>e.courseId===existing.id).forEach(entry=>{
+        entry.completed = [...new Set((Array.isArray(entry.completed)?entry.completed:[])
+          .filter(index=>Number.isInteger(index) && index>=0 && index<remap.length)
+          .map(index=>remap[index]).filter(index=>index!==undefined))];
+      });
+      Object.assign(existing,data);
+    }
     else state.courses.unshift(data);
     save(state); return data.id;
   }
