@@ -1,6 +1,14 @@
 # OIBSIP — Web Development & Designing
 
-Three original Level 1 internship projects for **Oasis Infobyte**, by Varmitha Yogananthan.
+Eight **Oasis Infobyte** internship projects by Varmitha Yogananthan. All three levels are available on `main`. The [showcase entry](index.html) groups the projects by level and distinguishes static demos from server-backed apps.
+
+| Level | Projects | Start here |
+| --- | --- | --- |
+| 1 | EduSpark, Varmitha Portfolio, TempConvert | Static hub or the links below |
+| 2 | Calculator, A. P. J. Abdul Kalam tribute, To-Do Planner, Login Authentication | [Level 2 setup notes](LEVEL2_README.md) |
+| 3 | PizzaCraft pizza builder and admin dashboard | [PizzaCraft setup and verification](WebDev-L3-PizzaDelivery/README.md) |
+
+## Level 1 project links
 
 | Task | Working entry | Technology | Documentation |
 | --- | --- | --- | --- |
@@ -12,7 +20,7 @@ The root [`index.html`](index.html) is the project hub. GitHub's file viewer dis
 
 ## Official requirements and status
 
-[LEVEL1_SUBMISSION_CHECKLIST.md](LEVEL1_SUBMISSION_CHECKLIST.md) maps the implementation to the [official SIP task list](https://docs.google.com/document/d/1p4uB1o7RU3YqfUDFXRbL-YSMS-x6vM90LMo_IV7jgq0/edit), reached from the 6 November 2026 Oasis Infobyte orientation email and rechecked on 12 November 2026. Level 1 requires **all three** core tasks. The extra dashboards and downloadable resume exceed the mandatory task-card scope.
+[LEVEL1_SUBMISSION_CHECKLIST.md](LEVEL1_SUBMISSION_CHECKLIST.md) maps the implementation to the [official SIP task list](https://docs.google.com/document/d/1p4uB1o7RU3YqfUDFXRbL-YSMS-x6vM90LMo_IV7jgq0/edit), reached from the 6 November 2026 Oasis Infobyte orientation email and rechecked on 12 November 2026. Oasis requires all tasks in **one chosen level** (3 in Level 1, 4 in Level 2, or 1 in Level 3). This repository includes all eight projects. Tagged LinkedIn demos, peer comments, and the official submission form are separate from the code deliverables. The extra dashboards and downloadable resume exceed the mandatory task-card scope.
 
 Both [PR #1](https://github.com/VarmithaYogananthan/OIBSIP/pull/1) and final verification [PR #2](https://github.com/VarmithaYogananthan/OIBSIP/pull/2) are **merged** into `main`. The PR #2 merge commit is [`1220fd1`](https://github.com/VarmithaYogananthan/OIBSIP/commit/1220fd1e71f91b663bd6336392ade106d6c0cb2c).
 
@@ -21,11 +29,10 @@ Both [PR #1](https://github.com/VarmithaYogananthan/OIBSIP/pull/1) and final ver
 ```sh
 git clone https://github.com/VarmithaYogananthan/OIBSIP.git
 cd OIBSIP
-git checkout main
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/` for the hub. The three task folders are direct entries beneath it. The static pages have no install step or build system. Use HTTP for the browser-local demos so they share a consistent origin.
+Open `http://localhost:8000/` for the hub. The six static demos have no install step or build system. Use HTTP for browser-local storage on a consistent origin. The Flask login app and PizzaCraft need their own servers; the hub links to setup guides for those two projects.
 
 ## Extra EduSpark experiences
 
@@ -44,7 +51,7 @@ The [one-page public resume](WebDev-L1-Portfolio/assets/Varmitha_Resume_Public.p
 
 ## Verification and screenshots
 
-[TESTING.md](TESTING.md) records actual results, limitations, commands and the audit against the `/OIBSIP/` hosting prefix. The task folders each contain real Chromium `screenshots/desktop.png` and `screenshots/mobile.png` captures. The optional browser suites require Python Playwright and Chromium as test tooling; the sites themselves have no runtime packages.
+[TESTING.md](TESTING.md) records actual results, limitations, commands and the audit against the `/OIBSIP/` hosting prefix. The Level 1 folders contain captures from the earlier release. The GitHub Actions showcase runs generate updated Level 1 and Level 2 screenshots as artifacts. The optional browser suites require Python Playwright and Chromium as test tooling; the sites themselves have no runtime packages.
 
 ```sh
 node --test tests/converter.test.cjs

@@ -1,0 +1,26 @@
+name: Verify Level 2
+on:
+  push:
+    branches: [feat/level-2-web-development, feat/oibsip-professional-showcase, fix/oibsip-official-checklist, fix/oibsip-official-level2, main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r WebDev-L2-LoginAuthentication/requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/level2-check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: level2-screenshots
+          path: level2-screenshots/

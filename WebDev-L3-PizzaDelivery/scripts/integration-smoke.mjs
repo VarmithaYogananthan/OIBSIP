@@ -1,11 +1,21 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
+ feat/level-3-web-development
 import {randomBytes} from 'node:crypto';
+
+import {createHmac, randomBytes} from 'node:crypto';
+ main
 import {once} from 'node:events';
 import {createServer} from 'node:net';
 import {setTimeout as delay} from 'node:timers/promises';
 import mongoose from 'mongoose';
 import {SMTPServer} from 'smtp-server';
+ feat/level-3-web-development
+import {fileURLToPath} from 'node:url';
+import {fixtureKey, fixtureSecret, paymentIdFor} from './fixtures/razorpay-mock.mjs';
+
+const mocked = process.argv.includes('--mock-gateway');
+ main
 
 // Never use an existing database or an external SMTP account for this test.
 const mongoUrl = new URL(process.env.MONGO_SMOKE_URI || 'mongodb://127.0.0.1:27017/?replicaSet=rs0&directConnection=true');
@@ -61,7 +71,12 @@ try {
   });
   const port = await freePort();
   const origin = 'http://127.0.0.1:' + port;
+ feat/level-3-web-development
   app = spawn(process.execPath, ['server.js'], {
+
+  const args = mocked ? ['--import', fileURLToPath(new URL('./fixtures/mock-gateway-loader.mjs', import.meta.url)), 'server.js'] : ['server.js'];
+  app = spawn(process.execPath, args, {
+ main
     stdio: ['ignore', 'inherit', 'inherit'],
     env: {
       ...process.env, MONGO_URI: mongoUrl.href, PORT: String(port), HOST: '127.0.0.1',
@@ -69,7 +84,11 @@ try {
       SMTP_HOST: '127.0.0.1', SMTP_PORT: String(smtp.server.address().port),
       SMTP_USER: '', SMTP_PASS: '', MAIL_FROM: 'no-reply@example.test',
       ADMIN_EMAIL: admin, ADMIN_PASSWORD: adminPassword, STOCK_ALERT_SCHEDULE: '*/1 * * * * *',
+ feat/level-3-web-development
       RAZORPAY_KEY_ID: '', RAZORPAY_KEY_SECRET: '',
+
+      RAZORPAY_KEY_ID: mocked ? fixtureKey : '', RAZORPAY_KEY_SECRET: mocked ? fixtureSecret : '',
+ main
     }
   });
   exit = once(app, 'exit');
@@ -113,9 +132,17 @@ try {
   assert.ok(updated);
   console.log('PASS: registration, SMTP verification, sign-in and password reset');
 
+ feat/level-3-web-development
   await req('checkout', {method:'POST', token:updated, status:503,
     body:{base:base[0], sauce:sauce[0], cheese:'Mozzarella', vegetable:[]}});
   console.log('PASS: checkout reports missing test credentials without placing an order');
+
+  const pizza = {base:base[0], sauce:sauce[0], cheese:'Mozzarella', vegetable:['Onion', 'Pepper']};
+  if (!mocked) {
+    await req('checkout', {method:'POST', token:updated, status:503, body:pizza});
+    console.log('PASS: checkout reports missing test credentials without placing an order');
+  }
+ main
 
   const adminToken = (await login(admin, adminPassword, 'admin')).token;
   assert.ok(adminToken);
@@ -130,6 +157,47 @@ try {
   const after = await req('admin/stock', {token:adminToken});
   assert.equal(after.find(x => x._id === item._id).quantity, 2);
   console.log('PASS: admin sign-in, stock update, and a single SMTP low-stock alert');
+ feat/level-3-web-development
+
+
+  if (mocked) {
+    await req('admin/stock/' + item._id, {method:'PATCH', token:adminToken, body:{quantity:0,threshold:0}});
+    const unavailable = await req('checkout', {method:'POST', token:updated, status:409, body:pizza});
+    assert.match(unavailable.error, /Out of stock: Classic/);
+    await req('admin/stock/' + item._id, {method:'PATCH', token:adminToken, body:{quantity:2,threshold:0}});
+    const inventory = async () => new Map((await req('admin/stock', {token:adminToken})).map(entry => [entry.name, entry.quantity]));
+    const beforeOrder = await inventory();
+    const started = await req('checkout', {method:'POST', token:updated, body:pizza});
+    assert.equal(started.id, 'order_fixture_1', 'unavailable checkout never creates a gateway order');
+    assert.equal(started.key, fixtureKey);
+    assert.equal(started.amount, 40000);
+    assert.deepEqual(await req('orders', {token:updated}), [], 'unpaid order hidden from customer');
+    assert.deepEqual(await req('admin/orders', {token:adminToken}), [], 'unpaid order hidden from kitchen');
+    assert.deepEqual(await inventory(), beforeOrder, 'starting checkout does not decrement stock');
+    const paymentId = paymentIdFor(started.id);
+    const completion = {
+      razorpay_order_id: started.id,
+      razorpay_payment_id: paymentId,
+      razorpay_signature: createHmac('sha256', fixtureSecret).update(started.id + '|' + paymentId).digest('hex'),
+    };
+    assert.equal((await req('confirm', {method:'POST', token:updated, body:completion})).message, 'Order confirmed');
+    const ingredients = [pizza.base, pizza.sauce, pizza.cheese, ...pizza.vegetable];
+    const afterOrder = new Map([...beforeOrder].map(([name, quantity]) => [name, quantity - Number(ingredients.includes(name))]));
+    assert.deepEqual(await inventory(), afterOrder, 'exactly one of each selected ingredient is deducted');
+    await req('confirm', {method:'POST', token:updated, body:completion});
+    assert.deepEqual(await inventory(), afterOrder, 'repeated confirmation does not deduct again');
+    const [order, ...extra] = await req('orders', {token:updated});
+    assert.equal(extra.length, 0);
+    assert.deepEqual(order.items, ingredients);
+    assert.equal(order.status, 'Order Received');
+    assert.equal((await req('admin/orders', {token:adminToken})).find(o => o._id === order._id).status, 'Order Received');
+    for (const status of ['In Kitchen', 'Sent to Delivery']) {
+      await req('admin/orders/' + order._id, {method:'PATCH', token:adminToken, body:{status}});
+      assert.equal((await req('orders', {token:updated}))[0].status, status);
+    }
+    console.log('PASS: stock preflight, local mocked payment confirmation, exactly-once stock deduction, and customer-visible order status changes');
+  }
+ main
 } finally {
   if (app && app.exitCode === null) {
     app.kill('SIGTERM');

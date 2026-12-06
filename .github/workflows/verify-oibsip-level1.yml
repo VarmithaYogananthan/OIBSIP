@@ -1,7 +1,7 @@
 name: Verify OIBSIP Level 1
 on:
   push:
-    branches: [feat/level-1-web-development, main]
+    branches: [feat/level-1-web-development, feat/oibsip-professional-showcase, fix/oibsip-official-checklist, fix/oibsip-official-level1, main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -50,6 +50,7 @@ jobs:
           python tests/browser-check.py --base-url http://127.0.0.1:8000/OIBSIP --chromium "$BROWSER_PATH"
           python tests/feature-check.py --base-url http://127.0.0.1:8000/OIBSIP --chromium "$BROWSER_PATH"
           python tests/eduspark-apps.py --base-url http://127.0.0.1:8000/OIBSIP --chromium "$BROWSER_PATH"
+          if [ -f tests/showcase-check.py ]; then python tests/showcase-check.py --base-url http://127.0.0.1:8000/OIBSIP --chromium "$BROWSER_PATH"; fi
           python tests/submission-audit.py --base-url http://127.0.0.1:8000/OIBSIP --chromium "$BROWSER_PATH"
       - name: Upload desktop and mobile screenshots
         if: always()
