@@ -1,12 +1,12 @@
 # Level 2 · Interactive apps
 
-The [calculator](WebDev-L2-Calculator/), [A. P. J. Abdul Kalam tribute](WebDev-L2-TributePage/)
-and [To-Do Planner](WebDev-L2-TodoApp/) are static apps. Run `python3 -m http.server 8000`
+The [calculator](WebDev-L2-Calculator/README.md), [A. P. J. Abdul Kalam tribute](WebDev-L2-TributePage/README.md)
+and [To-Do Planner](WebDev-L2-TodoApp/README.md) are static apps. Run `python3 -m http.server 8000`
 from the repository root and open the hub at `http://localhost:8000/`.
 
 ## Login Authentication
 
-The Flask and SQLite demo requires a separate local server. It does not run on
+The [Flask and SQLite demo](WebDev-L2-LoginAuthentication/README.md) requires a separate local server. It does not run on
 GitHub Pages or the static server above.
 
 ```sh
@@ -26,5 +26,6 @@ production authentication service.
 ## Verification
 
 The [Level 2 workflow](.github/workflows/verify-level2.yml) checks the four projects
-at 320, 390, and 1440 pixels, exercises calculator and planner behavior and the
-Flask sign-in flow, and uploads its screenshots.
+at 320, 390, and 1440 pixels, checks the portrait and biography, exercises
+calculator and planner behavior and the Flask registration and session flows,
+and uploads the screenshots as a run artifact.
