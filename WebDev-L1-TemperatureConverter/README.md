@@ -16,7 +16,7 @@ HTML5 + CSS3 + Vanilla JavaScript. Browser-native Grid, Flexbox, fluid sizing, m
 - Frosted-glass input panel, clear Celsius/Fahrenheit/Kelvin selector, glowing Convert action, Reset, and three labelled result cards.
 - Full-number parsing, finite-input validation, absolute-zero limits, clear errors, and rejection of conversion overflow.
 - Enter submits; Reset clears input/errors/results and restores Celsius; editing input or changing scale clears stale results.
-- Optional live preview (off by default to avoid changing the original submit/reset workflow); invalid input and below-absolute-zero validation apply to live mode too.
+- Invalid numbers and temperatures below absolute zero are flagged as you type or change units. Live preview is optional and off by default; use Convert to display and save a conversion.
 - A focused result selector with Swap Units, Celsius/Fahrenheit/Kelvin result highlighting, three per-unit copy actions and Copy All.
 - Display precision choice (2, 4 or 6 maximum fractional digits) with full-precision calculation preserved.
 - Local last-12 conversion history, clickable Use Again actions, clear history and CSV export. Browser storage may be unavailable under restricted/file origins; in that case the history remains session-only.

@@ -196,10 +196,20 @@ form.addEventListener("submit", function(event) {
 function inputChanged() {
   error.textContent = "";
   input.removeAttribute("aria-invalid");
-  if (liveMode.checked && input.value.trim()) {
-    try { calculate(false); } catch (failure) { showFailure(failure, false); }
-  } else {
-    clearResults(liveMode.checked ? "Start typing to preview a conversion." : "Input changed. Select Convert to update the results.");
+  if (!input.value.trim()) {
+    clearResults(liveMode.checked ? "Start typing to preview a conversion." : undefined);
+    return;
+  }
+  try {
+    if (liveMode.checked) {
+      calculate(false);
+    } else {
+      // Validate the number and physical range without showing or saving a result.
+      convertTemperature(parseInput(), unit.value);
+      clearResults("Select Convert to see the results.");
+    }
+  } catch (failure) {
+    showFailure(failure, false);
   }
 }
 input.addEventListener("input", inputChanged);

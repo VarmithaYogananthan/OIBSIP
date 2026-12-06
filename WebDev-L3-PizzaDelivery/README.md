@@ -39,13 +39,17 @@ every five minutes by default and alert once per low-stock state.
   the URL with `MONGO_SMOKE_URI` when needed. The check creates and removes a
   separate temporary database and uses an in-process SMTP catcher. It exercises
   registration, verification, password reset, admin stock updates, and stock alerts.
-  The GitHub workflow starts its own MongoDB instance for this check.
+  A second run replaces Razorpay with a local test fixture to check out-of-stock
+  handling, payment confirmation, exactly-once inventory deduction, and
+  customer-visible status changes. No test makes a request to the real gateway.
+  The GitHub workflow starts its own MongoDB instance for these checks.
 
-Real test-mode payment is separate: configure a Razorpay test key ID and its
-test secret and use Razorpay's sandbox checkout. The automated suite verifies
-the message shown when credentials are missing; it does not make a real
-gateway request. No live-mode payments are supported.
+To verify the real test gateway separately, configure a Razorpay test key ID
+and secret locally and use the Razorpay sandbox checkout. No live-mode
+payments are supported.
 
-The app is a coursework demo, not a production storefront. Inventory is decremented
-on payment confirmation; reservation, payment reconciliation, and automatic refund
-handling are not implemented.
+The app is a coursework demo, not a production storefront. Checkout checks
+stock before starting payment; it does not reserve stock. Confirmation
+rechecks and decrements stock in a database transaction. Payment
+reconciliation and automatic refunds are not implemented if stock runs out
+between those checks.

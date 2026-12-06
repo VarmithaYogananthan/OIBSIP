@@ -35,3 +35,5 @@ dt{font-size:.8rem;font-weight:750}
 dd{margin:5px 0 0;overflow-wrap:anywhere}
 footer{margin-top:19px;font-size:.8rem}
 @media(max-width:700px){.layout{grid-template-columns:minmax(0,1fr)}header{min-height:0}.decoration{width:190px;height:190px;bottom:-95px;right:-36px}}
+
+.form-link{display:inline-flex;align-items:center;border-radius:9px;min-height:44px;padding:9px 16px;font-weight:750;text-decoration:none}

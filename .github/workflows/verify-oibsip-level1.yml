@@ -1,7 +1,7 @@
 name: Verify OIBSIP Level 1
 on:
   push:
-    branches: [feat/level-1-web-development, feat/oibsip-professional-showcase, main]
+    branches: [feat/level-1-web-development, feat/oibsip-professional-showcase, fix/oibsip-official-checklist, fix/oibsip-official-level1, main]
   pull_request:
     branches: [main]
   workflow_dispatch:

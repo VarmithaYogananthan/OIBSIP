@@ -50,7 +50,7 @@ function updateHistory() {
 }
 
 function key(value) {
-  if (value === 'AC') {
+  if (value === 'C') {
     expression.value = '';
     result.textContent = '0';
   } else if (value === 'DEL') {
@@ -71,13 +71,13 @@ function key(value) {
   }
 }
 
-for (const value of ['AC', 'DEL', '(', ')', '7', '8', '9', '/', '4', '5', '6', '*', '1', '2', '3', '-', '0', '.', '=', '+']) {
+for (const value of ['C', 'DEL', '(', ')', '7', '8', '9', '/', '4', '5', '6', '*', '1', '2', '3', '-', '0', '.', '=', '+']) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = value;
+  button.textContent = ({'*':'×', '/':'÷', '-':'−'})[value] ?? value;
   if (value === '=') button.className = 'equals';
   else if ('+*/-'.includes(value)) button.className = 'operator';
-  else if (['AC','DEL','(',')'].includes(value)) button.className = 'utility';
+  else if (['C','DEL','(',')'].includes(value)) button.className = 'utility';
   button.addEventListener('click', () => key(value));
   keys.append(button);
 }
@@ -92,5 +92,5 @@ document.addEventListener('keydown', event => {
   else if (event.key === 'Backspace') {
     event.preventDefault();
     key('DEL');
-  } else if (event.key === 'Escape') key('AC');
+  } else if (event.key === 'Escape') key('C');
 });
