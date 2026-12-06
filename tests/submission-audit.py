@@ -121,8 +121,14 @@ with sync_playwright() as pw:
     page.set_viewport_size({'width': 1440, 'height': 1000})
     for folder in ['WebDev-L1-LandingPage/', 'WebDev-L1-Portfolio/', 'WebDev-L1-TemperatureConverter/']:
         page.goto(base)
-        page.locator(f'a[href="{folder}"]').click()
-        assert page.url == urljoin(base, folder)
+        target = urljoin(base, folder)
+        # Finish the document navigation before the next iteration returns to the hub.
+        # A URL match alone can precede load and abort a legitimate request in CI.
+        with page.expect_response(lambda response: response.url == target and response.request.is_navigation_request()) as navigation:
+            page.locator(f'a[href="{folder}"]').click()
+        assert navigation.value.ok, (target, navigation.value.status)
+        page.wait_for_url(target, wait_until='networkidle')
+        assert page.url == target
     checked('Root hub performs actual navigation to all three canonical task URLs')
 
     for track, filename in [('web', 'web-development'), ('design', 'ui-ux-design'), ('code', 'python-programming')]:
