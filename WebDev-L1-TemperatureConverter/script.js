@@ -9,6 +9,7 @@ const liveMode = document.querySelector("#live-mode");
 const error = document.querySelector("#error");
 const caption = document.querySelector("#result-caption");
 const note = document.querySelector("#result-note");
+const announcement = document.querySelector("#conversion-announcement");
 const copyStatus = document.querySelector("#copy-status");
 const historyList = document.querySelector("#history-list");
 const historyCount = document.querySelector("#history-count");
@@ -46,6 +47,7 @@ function setCopyEnabled(enabled) {
 
 function clearResults(message = "Enter a temperature and select Convert to get started.") {
   lastConversion = null;
+  announcement.textContent = "";
   SCALES.forEach(function(scale) { document.querySelector("#result-" + scale).textContent = "—"; });
   caption.textContent = "Your temperature, three ways.";
   note.textContent = message;
@@ -82,6 +84,11 @@ function renderConversion(value, results, info) {
   });
   caption.textContent = displayValue(value) + " " + SYMBOLS[unit.value] + ", three ways.";
   note.textContent = info || "Conversion complete. Results show your selected display precision.";
+  announcement.textContent = "Results: " + [
+    displayValue(results.C) + " degrees Celsius",
+    displayValue(results.F) + " degrees Fahrenheit",
+    displayValue(results.K) + " Kelvin"
+  ].join(", ") + ".";
   setCopyEnabled(true);
   error.textContent = "";
   input.removeAttribute("aria-invalid");

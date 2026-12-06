@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 620" fill="none">
+  <defs>
+    <radialGradient id="crust" cx="42%" cy="35%" r="67%"><stop stop-color="#f8d16f"/><stop offset=".72" stop-color="#d8893f"/><stop offset="1" stop-color="#85411c"/></radialGradient>
+    <radialGradient id="sauce" cx="45%" cy="35%" r="64%"><stop stop-color="#dd7845"/><stop offset="1" stop-color="#a53924"/></radialGradient>
+    <radialGradient id="mozz"><stop stop-color="#fff7cd"/><stop offset=".81" stop-color="#efd78b"/><stop offset="1" stop-color="#dcad61"/></radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="52" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#8da966"/><stop offset="1" stop-color="#3a673e"/></linearGradient>
+    <pattern id="crumbs" width="57" height="59" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="13" r="1.8" fill="#83401d" opacity=".43"/><circle cx="36" cy="7" r="1.3" fill="#fff0a8" opacity=".56"/><path d="M16 36h7m20 14 5-4" stroke="#ab5729" stroke-width="1.4" stroke-linecap="round" opacity=".47"/><circle cx="35" cy="31" r="2.2" fill="#f9d379" opacity=".46"/>
+    </pattern>
+    <g id="basil">
+      <path d="M0 41C4 12 21 0 51 0 51 28 33 45 0 41Z" fill="url(#leaf)" stroke="#3b5e36" stroke-width="2.5"/>
+      <path d="M5 39 42 8M17 29l1-13m4 10 15 1m-8-7 2-11" stroke="#bfd086" stroke-opacity=".72" stroke-width="1.7" stroke-linecap="round"/>
+    </g>
+    <g id="tomato">
+      <circle r="26" fill="#93331f"/><circle r="23" fill="#e97a47"/><circle r="18" fill="#c7472c"/>
+      <path d="m-11-10 22 20m1-21-23 20" stroke="#f37e52" stroke-width="3" stroke-linecap="round"/>
+      <path d="m-6-11 3 2m12 4-2 3m-2 10-2-3m-13 0 3-3" stroke="#ffd074" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g id="melt">
+      <path d="M-39 1C-40-16-25-31-11-33 12-39 30-25 37-9 49 12 26 32 5 34-14 37-37 27-39 1Z" fill="url(#mozz)"/>
+      <path d="M-20-10c3-7 9-10 18-10m11 40 11-5" stroke="#fff5cc" stroke-opacity=".64" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <path d="M307 24c74-2 151 22 205 74 55 53 91 125 90 200-1 82-28 153-78 209-50 56-121 85-198 89-82 5-163-26-217-82C55 460 30 387 31 307c1-73 27-140 74-191C155 60 226 26 307 24Z" transform="translate(0 5)" fill="#492a1b"/>
+  <path d="M307 24c74-2 151 22 205 74 55 53 91 125 90 200-1 82-28 153-78 209-50 56-121 85-198 89-82 5-163-26-217-82C55 460 30 387 31 307c1-73 27-140 74-191C155 60 226 26 307 24Z" fill="url(#crust)" stroke="#ab602c" stroke-width="5"/>
+  <path d="M307 24c74-2 151 22 205 74 55 53 91 125 90 200-1 82-28 153-78 209-50 56-121 85-198 89-82 5-163-26-217-82C55 460 30 387 31 307c1-73 27-140 74-191C155 60 226 26 307 24Z" fill="url(#crumbs)"/>
+  <path d="M311 70c72-4 145 22 190 75 44 51 59 101 58 169-1 71-32 134-75 172-47 42-107 66-167 67-70 1-130-25-174-70-43-44-72-102-71-176 1-60 23-126 69-173 42-42 108-61 170-64Z" fill="url(#sauce)" stroke="#c57438" stroke-width="10"/>
+  <path d="M313 85c71-3 136 26 180 71 44 46 61 107 53 172-8 66-31 117-79 157-37 31-94 55-158 53-67-2-119-24-163-63-40-37-64-101-64-167-1-69 23-124 67-166 39-38 107-55 164-57Z" fill="url(#crumbs)" opacity=".75"/>
+  <path d="M142 138c47-35 90-54 151-61m160 44c42 29 58 55 76 99m-19 207c-22 44-65 74-112 91m-193 10c-49-23-80-61-101-102" stroke="#edaa65" opacity=".44" stroke-width="12" stroke-linecap="round"/>
+  <use href="#melt" transform="translate(228 158) rotate(-18) scale(1.2 .95)"/><use href="#melt" transform="translate(371 155) rotate(19) scale(.8)"/><use href="#melt" transform="translate(477 223) rotate(31) scale(.96 1.35)"/>
+  <use href="#melt" transform="translate(152 285) rotate(-34) scale(.89)"/><use href="#melt" transform="translate(308 280) rotate(19) scale(1.45 1)"/><use href="#melt" transform="translate(400 318) rotate(32) scale(.7 .9)"/>
+  <use href="#melt" transform="translate(197 395) rotate(19) scale(.97 .77)"/><use href="#melt" transform="translate(333 434) rotate(-24) scale(1.25 .88)"/><use href="#melt" transform="translate(461 408) rotate(-27) scale(.95)"/><use href="#melt" transform="translate(263 504) rotate(15) scale(.72 .55)"/>
+  <use href="#tomato" transform="translate(167 206) rotate(18) scale(.85)"/><use href="#tomato" transform="translate(316 159) scale(.74)"/><use href="#tomato" transform="translate(413 201) rotate(-11) scale(1.02)"/>
+  <use href="#tomato" transform="translate(235 255) rotate(17) scale(.83)"/><use href="#tomato" transform="translate(503 326) rotate(15) scale(.96)"/><use href="#tomato" transform="translate(143 348) rotate(-12) scale(.87)"/>
+  <use href="#tomato" transform="translate(274 381) rotate(-23) scale(1.06)"/><use href="#tomato" transform="translate(369 375) rotate(9) scale(.75)"/><use href="#tomato" transform="translate(423 461) rotate(12) scale(.89)"/><use href="#tomato" transform="translate(193 457) rotate(-32) scale(.7)"/>
+  <use href="#basil" transform="translate(205 183) rotate(-26)"/><use href="#basil" transform="translate(302 208) rotate(11) scale(1.18)"/><use href="#basil" transform="translate(429 277) rotate(-18)"/>
+  <use href="#basil" transform="translate(205 321) rotate(-14) scale(.95)"/><use href="#basil" transform="translate(292 349) rotate(30) scale(.86)"/><use href="#basil" transform="translate(447 345) rotate(58) scale(.95)"/>
+  <use href="#basil" transform="translate(361 474) rotate(-26) scale(1.07)"/><use href="#basil" transform="translate(285 469) rotate(28) scale(.9)"/>
+  <path d="m265 125 6-4m-91 129 6 3m210-135 7 3m6 133-5 7m-31-29 5 2m-28 80 4 5m-115 98 2 5m234-37 5 3m13-107 7-4m-92 194 6 4m-204 11 5 3m6-146-4 5m-58-215 7-6" stroke="#3d5332" stroke-width="4" stroke-linecap="round"/>
+  <path d="M78 206c-11 29-17 54-17 79m20 145c18 31 33 49 51 67m147 77c34 4 66 0 99-8m154-404c18 27 26 49 31 73M108 142c19-24 45-45 77-56" stroke="#f5c573" stroke-width="7" opacity=".48" stroke-linecap="round"/>
+  <path d="m113 161 7-8m-53 179 1 8m74 153 11 7m204 62 11-1m176-123 7-12m27-129v-9m-94-171 9 7m-224-73 10-4" stroke="#703818" stroke-width="5" opacity=".5" stroke-linecap="round"/>
+</svg>

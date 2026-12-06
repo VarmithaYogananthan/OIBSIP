@@ -1,1 +1,37 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nova Calculator</title><style>*{box-sizing:border-box}body{margin:0;background:#101827;color:#eef2ff;font:16px system-ui;min-height:100vh}main{max-width:760px;margin:auto;padding:clamp(20px,5vw,60px)}h1{font-size:clamp(32px,6vw,54px);margin:12px 0}small{color:#a5b4fc;letter-spacing:2px}section,article{background:#1e293b;border:1px solid #334155;border-radius:20px;padding:24px;margin:20px 0}button,input,select{font:inherit;padding:12px;border-radius:10px;border:1px solid #64748b}button{background:#a5b4fc;color:#101827;cursor:pointer;font-weight:700}input,select{background:#0f172a;color:white;max-width:100%}button:focus-visible,input:focus-visible{outline:3px solid #fbbf24}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.row{display:flex;gap:8px;flex-wrap:wrap}output{display:block;font-size:30px;overflow-wrap:anywhere;margin:16px 0}li{margin:12px 0;overflow-wrap:anywhere}a{color:#a5b4fc}label{display:block;margin:12px 0}@media(max-width:420px){section,article{padding:14px}button{padding:9px}li button{margin:4px}}</style><main><small>OASIS INFOBYTE / LEVEL 2</small><h1>Nova Calculator</h1><section><label for="expr">Expression</label><input id="expr" readonly style="width:100%"><output id="result" aria-live="polite">0</output><div class="grid" id="keys"></div></section><section><h2>History</h2><ol id="history"></ol><button id="clear">Clear history</button></section></main><script>const keys=document.querySelector('#keys'),clear=document.querySelector('#clear');const e=document.querySelector('#expr'),r=document.querySelector('#result'),h=document.querySelector('#history');function evaluate(s){let t=s.match(/\d*\.?\d+|[+*/()-]/g)||[],i=0;if(t.join('')!==s)throw Error();function atom(){let x=t[i++];if(x==='-')return -atom();if(x==='('){let v=sum();if(t[i++]!==')')throw Error();return v}if(!x||!/^\d*\.?\d+$/.test(x))throw Error();return Number(x)}function product(){let v=atom();while(['*','/'].includes(t[i])){let op=t[i++],b=atom();v=op==='*'?v*b:v/b}return v}function sum(){let v=product();while(['+','-'].includes(t[i])){let op=t[i++],b=product();v=op==='+'?v+b:v-b}return v}let v=sum();if(i!==t.length||!Number.isFinite(v))throw Error();return v}function key(k){if(k==='AC'){e.value='';r.textContent='0'}else if(k==='DEL')e.value=e.value.slice(0,-1);else if(k==='='){try{let v=evaluate(e.value),li=document.createElement('li');li.textContent=e.value+' = '+v;h.prepend(li);r.textContent=v}catch{r.textContent='Invalid expression'}}else if(e.value.length<150)e.value+=k}for(let k of ['AC','DEL','(',')','7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+']){let b=document.createElement('button');b.textContent=k;b.onclick=()=>key(k);keys.append(b)}clear.onclick=()=>h.replaceChildren();document.addEventListener('keydown',x=>{if(/^[0-9.+*/()-]$/.test(x.key))key(x.key);else if(x.key==='Enter'&&x.target.tagName!=='BUTTON')key('=');else if(x.key==='Backspace'){x.preventDefault();key('DEL')}});</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101725">
+  <title>Nova Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="calculator.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="eyebrow"><span class="mark" aria-hidden="true">✦</span> Nova / Level 02</span>
+      <h1>Nova Calculator</h1>
+      <p>Evaluate expressions, use parentheses, and revisit your results.</p>
+    </header>
+    <div class="layout">
+      <section class="calculator" aria-label="Calculator">
+        <div class="screen">
+          <label for="expr">Expression</label>
+          <input id="expr" readonly placeholder="0" aria-describedby="keyboard">
+          <output id="result" aria-live="polite">0</output>
+        </div>
+        <div class="keys" id="keys"></div>
+        <p class="keyboard" id="keyboard">Keyboard: type an expression, then press <kbd>Enter</kbd>.</p>
+      </section>
+      <section class="history" aria-labelledby="history-title">
+        <div class="history-heading"><h2 id="history-title">History</h2><button id="clear" type="button" disabled>Clear history</button></div>
+        <p id="empty-history">No calculations yet. Your results will appear here.</p>
+        <ol id="history"></ol>
+      </section>
+    </div>
+    <footer>Oasis Infobyte · Web Development &amp; Designing</footer>
+  </main>
+</body>
+</html>
