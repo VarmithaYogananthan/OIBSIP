@@ -29,7 +29,18 @@ app.post('/api/forgot',authLimit,async(req,res)=>{let u=await User.findOne({emai
 app.post('/api/token',authLimit,async(req,res)=>{let {token,action,password}=req.body;if(typeof token!=='string'||!['verify','reset'].includes(action))return res.sendStatus(400);let update={verified:true,token:null,purpose:null,expires:null};if(action==='reset'){if(!valid(password))return res.sendStatus(400);update.password=await bcrypt.hash(password,12)}let u=await User.findOneAndUpdate({token:hash(token),purpose:action,expires:{$gt:new Date()},role:'user'},{$set:update});if(!u)return res.sendStatus(400);res.json({message:'Success. Sign in.'});});
 for(const role of ['user','admin'])app.post('/api/login/'+role,authLimit,async(req,res)=>{let u=await User.findOne({email:email(req.body),role});if(!u||!u.verified||typeof req.body.password!=='string'||!await bcrypt.compare(req.body.password,u.password))return res.status(401).json({error:'Invalid credentials or unverified account'});res.json({token:jwt.sign({sub:String(u._id),role},E.JWT_SECRET,{expiresIn:'1h',algorithm:'HS256'})});});
 app.get('/api/catalog',(_,res)=>res.json(catalog));
-app.post('/api/checkout',guard('user'),async(req,res)=>{let q=quote(req.body);if(!gateway)return paymentUnavailable(res);let g=await gateway.orders.create({amount:q.amount,currency:'INR'});await Order.create({user:req.user.sub,items:q.items,amount:q.amount,gateway:g.id});res.json({id:g.id,amount:q.amount,key:E.RAZORPAY_KEY_ID});});
+app.post('/api/checkout',guard('user'),async(req,res)=>{
+  const q=quote(req.body);
+  if(!gateway)return paymentUnavailable(res);
+  const available=await Stock.find({name:{$in:q.items}}).select('name quantity').lean();
+  const quantities=new Map(available.map(item=>[item.name,item.quantity]));
+  const unavailable=q.items.filter(name=>!(quantities.get(name)>=1));
+  if(unavailable.length)return res.status(409).json({error:'Out of stock: '+unavailable.join(', ')+'. Choose a different ingredient before paying.'});
+  // This is a preflight, not a reservation. Confirmation rechecks stock transactionally.
+  const order=await gateway.orders.create({amount:q.amount,currency:'INR'});
+  await Order.create({user:req.user.sub,items:q.items,amount:q.amount,gateway:order.id});
+  res.json({id:order.id,amount:q.amount,key:E.RAZORPAY_KEY_ID});
+});
 app.post('/api/confirm',guard('user'),async(req,res)=>{if(!gateway)return paymentUnavailable(res);let {razorpay_order_id:id,razorpay_payment_id:pid,razorpay_signature:sig}=req.body;if(![id,pid,sig].every(x=>typeof x==='string'))return res.sendStatus(400);let expected=crypto.createHmac('sha256',E.RAZORPAY_KEY_SECRET).update(id+'|'+pid).digest('hex');if(sig.length!==expected.length||!crypto.timingSafeEqual(Buffer.from(sig),Buffer.from(expected)))return res.sendStatus(400);let payment=await gateway.payments.fetch(pid);if(payment.order_id!==id||payment.status!=='captured')return res.status(409).json({error:'Payment not captured'});await mongoose.connection.transaction(async session=>{let o=await Order.findOne({gateway:id,user:req.user.sub}).session(session);if(!o||payment.amount!==o.amount||payment.currency!=='INR')throw Error('Invalid order');if(o.paid)return;for(let name of o.items){let s=await Stock.updateOne({name,quantity:{$gte:1}},{$inc:{quantity:-1}},{session});if(!s.modifiedCount)throw Error('Stock unavailable; contact support for refund');}o.paid=true;o.status=statuses[0];await o.save({session});});res.json({message:'Order confirmed'});});
 app.get('/api/orders',guard('user'),async(req,res)=>res.json(await Order.find({user:req.user.sub,paid:true})));
 app.get('/api/admin/orders',guard('admin'),async(_,res)=>res.json(await Order.find({paid:true})));

@@ -1,6 +1,6 @@
 # OIBSIP — Web Development & Designing
 
-Eight **Oasis Infobyte** internship projects by Varmitha Yogananthan. The professional showcase branch brings all three levels together without changing `main`. The [showcase entry](index.html) groups the projects by level and distinguishes static demos from server-backed apps.
+Eight **Oasis Infobyte** internship projects by Varmitha Yogananthan. All three levels are available on `main`. The [showcase entry](index.html) groups the projects by level and distinguishes static demos from server-backed apps.
 
 | Level | Projects | Start here |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ The root [`index.html`](index.html) is the project hub. GitHub's file viewer dis
 
 ## Official requirements and status
 
-[LEVEL1_SUBMISSION_CHECKLIST.md](LEVEL1_SUBMISSION_CHECKLIST.md) maps the implementation to the [official SIP task list](https://docs.google.com/document/d/1p4uB1o7RU3YqfUDFXRbL-YSMS-x6vM90LMo_IV7jgq0/edit), reached from the 6 November 2026 Oasis Infobyte orientation email and rechecked on 12 November 2026. Level 1 requires **all three** core tasks. The extra dashboards and downloadable resume exceed the mandatory task-card scope.
+[LEVEL1_SUBMISSION_CHECKLIST.md](LEVEL1_SUBMISSION_CHECKLIST.md) maps the implementation to the [official SIP task list](https://docs.google.com/document/d/1p4uB1o7RU3YqfUDFXRbL-YSMS-x6vM90LMo_IV7jgq0/edit), reached from the 6 November 2026 Oasis Infobyte orientation email and rechecked on 12 November 2026. Oasis requires all tasks in **one chosen level** (3 in Level 1, 4 in Level 2, or 1 in Level 3). This repository includes all eight projects. Tagged LinkedIn demos, peer comments, and the official submission form are separate from the code deliverables. The extra dashboards and downloadable resume exceed the mandatory task-card scope.
 
 Both [PR #1](https://github.com/VarmithaYogananthan/OIBSIP/pull/1) and final verification [PR #2](https://github.com/VarmithaYogananthan/OIBSIP/pull/2) are **merged** into `main`. The PR #2 merge commit is [`1220fd1`](https://github.com/VarmithaYogananthan/OIBSIP/commit/1220fd1e71f91b663bd6336392ade106d6c0cb2c).
 
@@ -29,7 +29,6 @@ Both [PR #1](https://github.com/VarmithaYogananthan/OIBSIP/pull/1) and final ver
 ```sh
 git clone https://github.com/VarmithaYogananthan/OIBSIP.git
 cd OIBSIP
-git checkout feat/oibsip-professional-showcase
 python3 -m http.server 8000
 ```
 

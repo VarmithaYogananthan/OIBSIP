@@ -25,14 +25,22 @@
           <input id="date" type="date">
           <label for="priority">Priority</label>
           <select id="priority"><option>Normal</option><option>High</option><option>Low</option></select>
-          <div class="form-actions"><button id="add" type="submit" class="primary">Add task</button><button id="cancel" type="button" class="secondary" hidden>Cancel</button></div>
+          <div class="form-actions"><button type="submit" class="primary">Add Task</button></div>
         </form>
       </section>
       <section class="card board" aria-labelledby="board-title">
         <div class="board-header"><div><h2 id="board-title">Your tasks</h2><p id="count" aria-live="polite">0 / 0 completed</p></div><div class="filter"><label for="filter">Show</label><select id="filter"><option>All</option><option>Active</option><option>Completed</option></select></div></div>
         <progress id="progress" max="1" value="0" aria-label="Task completion"></progress>
-        <p class="empty" id="empty"><strong id="empty-title">No tasks yet</strong><span id="empty-copy">Add a task to start planning.</span></p>
-        <ul id="list"></ul>
+        <section class="task-group" id="pending-group" aria-labelledby="pending-title">
+          <div class="group-heading"><h3 id="pending-title">Pending Tasks</h3><p id="pending-count" aria-live="polite">0 pending</p></div>
+          <p class="empty" id="pending-empty"><strong>Nothing pending</strong><span>Add a task when you’re ready.</span></p>
+          <ul id="list"></ul>
+        </section>
+        <section class="task-group" id="completed-group" aria-labelledby="completed-title">
+          <div class="group-heading"><h3 id="completed-title">Completed Tasks</h3><p id="completed-count" aria-live="polite">0 completed</p></div>
+          <p class="empty" id="completed-empty"><strong>Nothing completed yet</strong><span>Mark a pending task complete to see it here.</span></p>
+          <ul id="completed-list"></ul>
+        </section>
       </section>
     </div>
     <footer>Tasks are saved on this device.</footer>

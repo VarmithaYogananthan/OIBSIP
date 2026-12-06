@@ -5,9 +5,18 @@ on:
     branches:
       - feat/level-3-web-development
       - feat/oibsip-professional-showcase
+      - fix/oibsip-official-checklist
+      - fix/oibsip-official-level3
+      - main
     paths:
       - 'WebDev-L3-PizzaDelivery/**'
       - '.github/workflows/verify-level-3.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'WebDev-L3-PizzaDelivery/**'
+      - '.github/workflows/verify-level-3.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
