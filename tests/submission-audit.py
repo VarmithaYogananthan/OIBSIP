@@ -121,10 +121,6 @@ with sync_playwright() as pw:
     page.set_viewport_size({'width': 1440, 'height': 1000})
     for folder in ['WebDev-L1-LandingPage/', 'WebDev-L1-Portfolio/', 'WebDev-L1-TemperatureConverter/']:
         page.goto(base)
- fix/level1-final-verification
-        page.locator(f'a[href="{folder}"]').click()
-        assert page.url == urljoin(base, folder)
-
         target = urljoin(base, folder)
         # Finish the document navigation before the next iteration returns to the hub.
         # A URL match alone can precede load and abort a legitimate request in CI.
@@ -133,7 +129,6 @@ with sync_playwright() as pw:
         assert navigation.value.ok, (target, navigation.value.status)
         page.wait_for_url(target, wait_until='networkidle')
         assert page.url == target
- main
     checked('Root hub performs actual navigation to all three canonical task URLs')
 
     for track, filename in [('web', 'web-development'), ('design', 'ui-ux-design'), ('code', 'python-programming')]:
@@ -295,8 +290,6 @@ with sync_playwright() as pw:
         assert learner.locator('#catalog-courses .course-card').count() >= 1
     checked('Keyboard Space/Tab focus retained, all checklists, 100%/75% completion, lesson back, search empty state and all categories')
 
- fix/level1-final-verification
-
     # Reordering the lessons must preserve completion by lesson identity.
     learner.evaluate("""() => {
       const db=window.EduStore, course=db.load().courses.find(c=>c.id==='web');
@@ -313,7 +306,6 @@ with sync_playwright() as pw:
     checked('Course lesson reorder preserves learner completion identity')
 
 
- main
     nav(admin,'courses')
     admin.locator('#save-course').click()
     assert admin.locator('#course-name').evaluate('(e)=>!e.validity.valid')
@@ -378,8 +370,6 @@ with sync_playwright() as pw:
     assert enrolled['Enrollments'] == '1' and enrolled['Average progress percent'] == '75'
     checked('Admin CSV parsed: exact quoted course name, 7 rows, enrollment count and 75% progress')
 
- fix/level1-final-verification
-
     admin.evaluate("""() => {
       const db=window.EduStore;
       db.upsertCourse({name:'=1+1',category:'Design',level:'Beginner',duration:'1 week',description:'CSV safety test course',lessons:'Test lesson'});
@@ -395,7 +385,6 @@ with sync_playwright() as pw:
     checked('CSV export neutralizes formula-like course names')
 
 
- main
     nav(admin,'learners')
     person = admin.locator('#learner-table tr').filter(has_text='audit@example.com')
     choose_dialog(admin, False, lambda: person.get_by_role('button',name='Remove').click())
